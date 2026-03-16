@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#4a90e2"><title>الحجز - رعاية الكلاب</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"><link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>احجز الآن</h1>
+      </div>
+      <button id="darkModeToggle" class="dark-mode-btn" aria-label="تبديل المظهر" title="تبديل المظهر">تبديل المظهر</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="Facilitiesandservices.html">المرافق والخدمات</a>
+    <a href="Activities.html">النشاطات</a>
+    <a href="Funfordogs.html">مرح للكلاب</a>
+    <a href="veterinarian.html">طبيب بيطري</a>
+    <a href="Abouttheservice.html">عن الخدمة</a>
+    <a href="Availablepackage.html">الحزم المتاحة</a>
+    <a href="reservation.html">الحجز</a>
+    <a href="Contactus.html">تواصل معنا</a>
+  </nav>
+
+  <div class="main-content">
+    <div class="booking-section">
+      <p>احجز مكاناً لحيوانك الأليف الآن. املأ النموذج أدناه لتأكيد الحجز.</p>
+      <p>سنتواصل معك قريباً لتأكيد التفاصيل.</p>
+    </div>
+
+    <div class="booking-section">
+      <h2>نموذج الحجز</h2>
+      <form>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; color: var(--accent); margin-bottom: 8px; font-weight: bold; text-align: right;">اسم المالك</label>
+          <input type="text" style="width: 100%; padding: 12px; border: 2px solid rgba(196, 122, 44, 0.6); border-radius: 8px; background: rgba(196, 122, 44, 0.08); color: var(--text); direction: rtl; text-align: right;" placeholder="أدخل اسمك">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; color: var(--accent); margin-bottom: 8px; font-weight: bold; text-align: right;">اسم الكلب</label>
+          <input type="text" style="width: 100%; padding: 12px; border: 2px solid rgba(196, 122, 44, 0.6); border-radius: 8px; background: rgba(196, 122, 44, 0.08); color: var(--text); direction: rtl; text-align: right;" placeholder="أدخل اسم كلبك">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; color: var(--accent); margin-bottom: 8px; font-weight: bold; text-align: right;">تاريخ الحجز</label>
+          <input type="date" style="width: 100%; padding: 12px; border: 2px solid rgba(196, 122, 44, 0.6); border-radius: 8px; background: rgba(196, 122, 44, 0.08); color: var(--text);">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; color: var(--accent); margin-bottom: 8px; font-weight: bold; text-align: right;">ملاحظات</label>
+          <textarea style="width: 100%; padding: 12px; border: 2px solid rgba(196, 122, 44, 0.6); border-radius: 8px; background: rgba(196, 122, 44, 0.08); color: var(--text); direction: rtl; text-align: right; resize: vertical; min-height: 100px;" placeholder="أي تفاصيل إضافية"></textarea>
+        </div>
+        <button type="submit" style="width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; border: 2px solid rgba(196, 122, 44, 0.6); border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">إرسال الحجز</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- أزرار التنقل العلوية -->
+  <div class="top-nav-buttons">
+    <button class="nav-btn prev" onclick="prevPage()" aria-label="السابق">&lt;</button>
+    <button class="nav-btn next" onclick="nextPage()" aria-label="التالي">&gt;</button>
+  </div>
+
+  <div class="contact-section">
+    <h2>تواصل معنا</h2>
+    <p>أرسل لنا رسالة مباشرة:</p>
+    <a href="mailto:hwmzlwfyngh@gmail.com?subject=رسالة%20من%20الموقع" class="contact-btn">إرسال رسالة</a>
+  </div>
+
+  <footer>
+    <a href="https://facebook.com">فيسبوك</a>
+    <a href="https://instagram.com">انستقرام</a>
+    <a href="https://twitter.com">تويتر</a>
+    <p style="margin-top: 15px; color: rgba(47, 65, 54, 0.55);">© 2024 جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    // Prev/Next navigation uses the same order as the main <nav> menu.
+    function getNavPages() {
+      return Array.from(document.querySelectorAll('nav a'))
+        .map(a => a.getAttribute('href'))
+        .filter(h => h && !h.startsWith('#') && !h.startsWith('mailto:'));
+    }
+
+    function prevPage() {
+      const pages = getNavPages();
+      const current = window.location.pathname.split('/').pop();
+      const index = pages.indexOf(current);
+      if (index > 0) {
+        window.location.href = pages[index - 1];
+      }
+    }
+
+    function nextPage() {
+      const pages = getNavPages();
+      const current = window.location.pathname.split('/').pop();
+      const index = pages.indexOf(current);
+      if (index < pages.length - 1) {
+        window.location.href = pages[index + 1];
+      }
+    }
+  </script>
+
+  <!-- Zoom Toolbar (fixed top controls when an image is opened) -->
+  <div id="zoomToolbar" class="zoom-toolbar" aria-hidden="true">
+    <button id="zoomInBtn">تكبير</button>
+    <button id="zoomOutBtn">تصغير</button>
+    <button id="resetZoomBtn">استعادة</button>
+    <button id="zoomCloseBtn" class="close-btn" aria-label="إغلاق">&times;</button>
+  </div>
+
+    <!-- Image Zoom Modal -->
+  <div id="imageModal" class="image-modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <img id="modalImage" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    // Image Zoom Modal Functionality
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const zoomToolbar = document.getElementById('zoomToolbar');
+    const modalCloseBtn = modal.querySelector('.close-btn');
+    const zoomCloseBtn = document.getElementById('zoomCloseBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const resetZoomBtn = document.getElementById('resetZoomBtn');
+
+    let currentScale = 1;
+    const scaleStep = 0.1;
+    const minScale = 0.5;
+    const maxScale = 3;
+
+    function showZoomUI() {
+      modal.classList.add('show');
+      zoomToolbar.classList.add('show');
+      zoomToolbar.setAttribute('aria-hidden', 'false');
+      zoomInBtn.disabled = false;
+      zoomOutBtn.disabled = false;
+      resetZoomBtn.disabled = false;
+    }
+
+    function hideZoomUI() {
+      modal.classList.remove('show');
+      zoomToolbar.classList.remove('show');
+      zoomToolbar.setAttribute('aria-hidden', 'true');
+    }
+
+    // Open modal on image click
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('click', function() {
+        modalImg.src = this.src;
+        modalImg.alt = this.alt || '';
+        currentScale = 1;
+        modalImg.style.transform = `scale(${currentScale})`;
+        showZoomUI();
+      });
+    });
+
+    // Close modal (both modal close button and toolbar close button)
+    modalCloseBtn.addEventListener('click', hideZoomUI);
+    zoomCloseBtn.addEventListener('click', hideZoomUI);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        hideZoomUI();
+      }
+    });
+
+    // Zoom controls
+    zoomInBtn.addEventListener('click', function() {
+      currentScale = Math.min(maxScale, currentScale + scaleStep);
+      modalImg.style.transform = `scale(${currentScale})`;
+    });
+
+    zoomOutBtn.addEventListener('click', function() {
+      currentScale = Math.max(minScale, currentScale - scaleStep);
+      modalImg.style.transform = `scale(${currentScale})`;
+    });
+
+    resetZoomBtn.addEventListener('click', function() {
+      currentScale = 1;
+      modalImg.style.transform = `scale(${currentScale})`;
+    });
+  </script>
+
+  <!-- Register Service Worker for PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => console.log('SW registered'))
+          .catch(error => console.log('SW registration failed'));
+      });
+    }
+  </script>
+
+  <script src="dark-mode.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
